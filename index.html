@@ -206,47 +206,47 @@
                     </div>
 
                     <!-- Metode Pembayaran (Pill Selector) -->
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-2">Metode Pembayaran <span class="text-rose-500">*</span></label>
-                        <div class="grid grid-cols-3 gap-2">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="metode" value="Cash" class="peer sr-only" checked>
-                                <div class="text-center py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm font-medium peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="banknote" class="w-4 h-4"></i> Cash
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="metode" value="QRIS" class="peer sr-only">
-                                <div class="text-center py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm font-medium peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="qr-code" class="w-4 h-4"></i> QRIS
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="metode" value="Transfer" class="peer sr-only">
-                                <div class="text-center py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-sm font-medium peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="arrow-left-right" class="w-4 h-4"></i> Transfer
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Upload Foto Struk / Kamera -->
+                    <!-- Upload Foto Struk / Kamera & Galeri (Diperbaiki untuk HP) -->
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Foto Struk / Bukti (Opsional)</label>
-                        <div class="relative">
-                            <input type="file" id="inputFoto" accept="image/*" capture="environment" class="hidden">
-                            <label for="inputFoto" id="dropzoneLabel" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 hover:bg-slate-100 hover:border-emerald-400 transition cursor-pointer p-4 text-center">
-                                <i data-lucide="camera" class="w-7 h-7 text-slate-400 mb-1.5"></i>
-                                <span class="text-sm font-medium text-slate-600">Ambil Foto / Pilih dari Galeri</span>
-                                <span class="text-xs text-slate-400 mt-0.5">Otomatis dikompresi agar cepat disimpan</span>
+                        
+                        <!-- Input Kamera (dengan capture="environment") -->
+                        <input type="file" id="inputFotoKamera" accept="image/*" capture="environment" class="hidden">
+                        <!-- Input Galeri (TANPA atribut capture agar bisa buka galeri/file manager HP) -->
+                        <input type="file" id="inputFotoGaleri" accept="image/*" class="hidden">
+
+                        <!-- Dua Tombol Terpisah & Mudah Disentuh di HP -->
+                        <div id="fotoButtonsContainer" class="grid grid-cols-2 gap-3">
+                            <label for="inputFotoKamera" class="flex flex-col items-center justify-center py-4 px-3 border-2 border-dashed border-emerald-300 rounded-xl bg-emerald-50/50 hover:bg-emerald-50 active:scale-[0.98] transition cursor-pointer text-center">
+                                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-1.5">
+                                    <i data-lucide="camera" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-xs sm:text-sm font-semibold text-emerald-800">Ambil dari Kamera</span>
+                                <span class="text-[11px] text-emerald-600/80 mt-0.5">Langsung foto struk</span>
                             </label>
 
-                            <!-- Preview Foto -->
-                            <div id="fotoPreviewContainer" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-                                <img id="fotoPreview" src="" alt="Preview Struk" class="w-full h-44 object-contain">
+                            <label for="inputFotoGaleri" class="flex flex-col items-center justify-center py-4 px-3 border-2 border-dashed border-sky-300 rounded-xl bg-sky-50/50 hover:bg-sky-50 active:scale-[0.98] transition cursor-pointer text-center">
+                                <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mb-1.5">
+                                    <i data-lucide="image" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-xs sm:text-sm font-semibold text-sky-800">Pilih dari Galeri</span>
+                                <span class="text-[11px] text-sky-600/80 mt-0.5">File manager / foto</span>
+                            </label>
+                        </div>
+
+                        <p class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
+                            <i data-lucide="info" class="w-3 h-3 shrink-0"></i>
+                            Foto otomatis dikompresi (maks. 900px, JPEG 65%) agar hemat memori HP.
+                        </p>
+
+                        <!-- Preview Foto -->
+                        <div id="fotoPreviewContainer" class="hidden mt-2 space-y-2">
+                            <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                                <img id="fotoPreview" src="" alt="Preview Struk" class="w-full h-48 object-contain">
                                 <button type="button" onclick="clearFoto()" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow hover:bg-rose-700 transition cursor-pointer" title="Hapus foto">
                                     <i data-lucide="x" class="w-4 h-4"></i>
                                 </button>
+                                <span id="fotoSizeBadge" class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-slate-900/70 text-white text-[11px] font-medium"></span>
                             </div>
                         </div>
                     </div>
@@ -464,8 +464,9 @@
             document.getElementById('inputKeluar').addEventListener('input', updatePreviewTotal);
             document.getElementById('inputKembali').addEventListener('input', updatePreviewTotal);
 
-            // Event listener upload & kompresi foto
-            document.getElementById('inputFoto').addEventListener('change', handleFotoUpload);
+            // Event listener upload & kompresi foto (Kamera & Galeri terpisah)
+            document.getElementById('inputFotoKamera').addEventListener('change', handleFotoUpload);
+            document.getElementById('inputFotoGaleri').addEventListener('change', handleFotoUpload);
 
             // Event listener submit form
             document.getElementById('transactionForm').addEventListener('submit', handleFormSubmit);
@@ -521,10 +522,17 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
 
-                    currentFotoBase64 = canvas.toDataURL('image/jpeg', 0.72);
+                    // Kompresi JPEG kualitas 0.65 agar ukuran base64 < 100KB dan aman di localStorage HP
+                    currentFotoBase64 = canvas.toDataURL('image/jpeg', 0.65);
+
+                    // Estimasi ukuran file dalam KB
+                    const sizeKB = Math.round((currentFotoBase64.length * 3) / 4 / 1024);
+                    document.getElementById('fotoSizeBadge').textContent = `~${sizeKB} KB (Terkompresi)`;
+
                     document.getElementById('fotoPreview').src = currentFotoBase64;
-                    document.getElementById('dropzoneLabel').classList.add('hidden');
+                    document.getElementById('fotoButtonsContainer').classList.add('hidden');
                     document.getElementById('fotoPreviewContainer').classList.remove('hidden');
+                    lucide.createIcons();
                 };
                 img.src = e.target.result;
             };
@@ -534,10 +542,23 @@
         // Hapus foto yang dipilih
         function clearFoto() {
             currentFotoBase64 = '';
-            document.getElementById('inputFoto').value = '';
+            document.getElementById('inputFotoKamera').value = '';
+            document.getElementById('inputFotoGaleri').value = '';
             document.getElementById('fotoPreview').src = '';
+            document.getElementById('fotoSizeBadge').textContent = '';
             document.getElementById('fotoPreviewContainer').classList.add('hidden');
-            document.getElementById('dropzoneLabel').classList.remove('hidden');
+            document.getElementById('fotoButtonsContainer').classList.remove('hidden');
+        }
+
+        // Kirim data transaksi ke Google Apps Script Web App
+        async function sendToGoogleSheets(tx) {
+            // Menggunakan text/plain;charset=utf-8 untuk menghindari CORS preflight di browser HP
+            await fetch(scriptUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(tx)
+            });
         }
 
         // Proses Submit Transaksi
@@ -573,26 +594,21 @@
             // Kirim ke Google Apps Script jika URL sudah diatur
             if (scriptUrl) {
                 try {
-                    const response = await fetch(scriptUrl, {
-                        method: 'POST',
-                        mode: 'no-cors', // Menghindari CORS preflight pada Google Apps Script Web App
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(newTx)
-                    });
-                    // Pada mode no-cors request yang selesai tanpa throw error dianggap terkirim
+                    await sendToGoogleSheets(newTx);
                     newTx.synced = true;
                     showToast('Transaksi tersimpan & dikirim ke Google Sheets!', 'success');
                 } catch (err) {
                     console.error('Gagal kirim ke Sheets:', err);
+                    newTx.synced = false;
                     showToast('Tersimpan lokal (gagal terhubung ke Google Sheets).', 'warning');
                 }
             } else {
                 showToast('Transaksi berhasil disimpan di perangkat!', 'success');
             }
 
-            // Simpan ke localStorage
+            // Simpan ke localStorage dengan proteksi kuota
             transactions.unshift(newTx);
-            saveLocal();
+            saveLocal(newTx);
 
             // Reset Form
             document.getElementById('transactionForm').reset();
@@ -608,12 +624,47 @@
             renderTransactions();
         }
 
-        // Simpan array ke localStorage dengan error handling kuota
-        function saveLocal() {
+        // Kirim ulang transaksi yang belum tersinkronisasi
+        async function retrySync(id) {
+            if (!scriptUrl) {
+                openSettingsModal();
+                showToast('Masukkan URL Google Apps Script terlebih dahulu.', 'warning');
+                return;
+            }
+            const tx = transactions.find(t => t.id === id);
+            if (!tx) return;
+
+            showToast('Mencoba mengirim ulang ke Google Sheets...', 'info');
+            try {
+                await sendToGoogleSheets(tx);
+                tx.synced = true;
+                saveLocal();
+                renderTransactions();
+                showToast('Berhasil dikirim ulang ke Google Sheets!', 'success');
+            } catch (err) {
+                console.error('Retry gagal:', err);
+                showToast('Masih gagal terhubung. Periksa koneksi / URL Script.', 'error');
+            }
+        }
+
+        // Simpan array ke localStorage dengan error handling kuota (Fallback tanpa foto jika penuh)
+        function saveLocal(latestTx = null) {
             try {
                 localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(transactions));
             } catch (e) {
-                showToast('Penyimpanan lokal penuh! Hapus beberapa transaksi lama atau export CSV.', 'error');
+                console.warn('localStorage penuh:', e);
+                if (latestTx && latestTx.fotoBase64) {
+                    // Coba simpan kembali data teks transaksi terbaru tanpa foto agar pencatatan tidak hilang
+                    latestTx.fotoBase64 = '';
+                    try {
+                        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(transactions));
+                        showToast('Memori HP penuh! Data teks tetap disimpan TANPA foto. Segera hapus riwayat lama atau gunakan Google Sheets.', 'warning');
+                        return;
+                    } catch (e2) {
+                        // Masih penuh meski tanpa foto
+                    }
+                }
+                showToast('Penyimpanan lokal HP penuh! Hapus beberapa transaksi lama atau export CSV.', 'error');
             }
         }
 
@@ -674,13 +725,13 @@
             container.innerHTML = filtered.map(tx => {
                 // Badge warna berdasarkan metode
                 let badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                if (tx.metode === 'QRIS') badgeClass = 'bg-sky-50 text-sky-700 border-sky-200';
-                if (tx.metode === 'Transfer') badgeClass = 'bg-violet-50 text-violet-700 border-violet-200';
-
-                // Status sinkronisasi
+                // Status sinkronisasi & tombol Kirim Ulang
                 const syncBadge = tx.synced
-                    ? `<span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium" title="Terkirim ke Google Sheets"><i data-lucide="cloud-check" class="w-3.5 h-3.5"></i> Sheet</span>`
-                    : `<span class="inline-flex items-center gap-1 text-[11px] text-slate-400 font-medium" title="Tersimpan di perangkat"><i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> Lokal</span>`;
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium" title="Terkirim ke Google Sheets"><i data-lucide="cloud-check" class="w-3.5 h-3.5"></i> Terkirim</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[11px] text-amber-600 font-medium" title="Belum terkirim ke Google Sheets"><i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> Lokal</span>
+                       <button onclick="retrySync('${tx.id}')" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-semibold transition cursor-pointer" title="Kirim ulang ke Google Sheets">
+                           <i data-lucide="refresh-cw" class="w-2.5 h-2.5"></i> Kirim Ulang
+                       </button>`;
 
                 // Thumbnail foto struk
                 const thumbHtml = tx.fotoBase64
